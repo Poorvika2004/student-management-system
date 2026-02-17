@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+
+<h2 class="text-center mb-4">Student Dashboard</h2>
+
+<div class="text-center mb-3">
+<a href="/add" class="btn btn-success">Add Student</a>
+<a href="/logout" class="btn btn-danger">Logout</a>
+</div>
+
+<table class="table table-striped table-bordered shadow">
+<tr>
+<th>Name</th>
+<th>Marks</th>
+<th>Grade</th>
+<th>Action</th>
+</tr>
+
+{% for s in students %}
+<tr>
+<td>{{ s[1] }}</td>
+<td>{{ s[2] }}</td>
+<td>
+{% if s[2] >= 90 %} A
+{% elif s[2] >= 75 %} B
+{% elif s[2] >= 50 %} C
+{% else %} Fail
+{% endif %}
+</td>
+<td>
+<a href="/delete/{{ s[0] }}" class="btn btn-sm btn-danger">Delete</a>
+</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>
